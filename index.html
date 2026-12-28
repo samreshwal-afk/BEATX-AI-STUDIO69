@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEATX AI STUDIO</title>
+<style>
+:root{--bg:#080b10;--panel:#111821;--line:#233140;--muted:#91a2b5;--green:#35f0a1;--cyan:#39d9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#12372f 0,transparent 34%),var(--bg);color:#f4f8fb;font:15px Inter,system-ui,Arial}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b10eF;z-index:3}
+.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--green)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1200px;margin:auto;padding:24px 4vw 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 6px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(145deg,#121c27,#0d131b);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 14px}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drop{border:1px dashed #426071;border-radius:14px;padding:18px 12px;text-align:center;background:#0b121a}.drop b{display:block;margin:8px 0 4px}.drop small{color:var(--muted)}input[type=file]{max-width:100%;font-size:12px;color:var(--muted)}
+button,select{background:#162431;color:#f5fbff;border:1px solid #2d4657;border-radius:10px;padding:10px 13px;font-weight:650}button{cursor:pointer}button.primary{background:linear-gradient(90deg,#16b978,#22d7a0);color:#04140d;border:0}button:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}.status{color:var(--green);font-size:12px;min-height:18px;margin-top:10px}
+.preview{background:#05080c;border-radius:14px;overflow:hidden;display:grid;place-items:center;min-height:270px;position:relative;border:1px solid #243340}
+canvas{width:100%;max-height:440px;object-fit:contain;background:#030609}video{display:none}
+.badge{font-size:11px;border:1px solid #315344;color:var(--green);padding:5px 8px;border-radius:99px}
+.timeline{margin-top:14px;background:#091018;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden}
+.wave{height:76px;display:flex;align-items:center;gap:2px;overflow:hidden;position:relative}.bar{flex:1;min-width:2px;background:linear-gradient(0deg,#147d5b,#39e9a1);border-radius:3px;opacity:.8}.marker{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.8}
+.beats{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.beats span{font-size:11px;color:#a8f7d7;background:#103326;padding:4px 7px;border-radius:6px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{display:flex;align-items:center;gap:8px;padding:10px;background:#0b131c;border:1px solid var(--line);border-radius:10px;color:#d6e2eb;font-size:13px}
+input[type=checkbox]{accent-color:var(--green)}.full{grid-column:1/-1}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero{display:block}.uploads{grid-template-columns:1fr}.panel{padding:14px}.preview{min-height:220px}}
+</style></head>
+<body>
+<header><div><div class="logo">BEATX <span>AI</span> STUDIO</div><div class="tag">CLOUD-READY BEAT SYNC EDITOR · MVP</div></div><span class="badge">BETA 0.1</span></header>
+<main>
+<section class="hero"><div><h1>Make every beat hit.</h1><p>Upload a song, scan its rhythm, add visuals and build a beat-synced edit.</p></div><span class="badge">Portrait + Landscape</span></section>
+<div class="grid">
+<section class="panel">
+<h2>01 · Media source</h2>
+<div class="uploads">
+<label class="drop">♫<b>Choose your song</b><small>MP3, WAV, M4A, OGG</small><br><input id="audioFile" type="file" accept="audio/*"></label>
+<label class="drop">▣<b>Choose a video</b><small>MP4, WebM, MOV (browser support varies)</small><br><input id="videoFile" type="file" accept="video/*"></label>
+</div>
+<div class="controls"><button class="primary" id="scan" disabled>✦ Scan beats</button><button id="play" disabled>▶ Play song</button><button id="pause" disabled>Ⅱ Pause</button></div>
+<div class="status" id="status">Choose a song to begin.</div>
+<div class="timeline"><div style="display:flex;justify-content:space-between;color:#a9bac8;font-size:12px"><span>Audio waveform / beat map</span><span id="duration">00:00</span></div><div class="wave" id="wave"></div><div class="beats" id="beats"><span>Beat markers appear after scan</span></div></div>
+</section>
+<section class="panel">
+<h2>02 · Preview canvas</h2>
+<div class="preview"><canvas id="stage" width="1080" height="1920"></canvas><video id="sourceVideo" playsinline muted loop></video></div>
+<div class="controls"><label class="tag">FORMAT</label><select id="format"><option value="portrait">Reels / Shorts · 9:16</option><option value="landscape">Landscape · 16:9</option></select><button id="previewBtn">▶ Preview motion</button></div>
+<p class="note">Preview uses your selected clip or an animated visualizer when no video is loaded. Format changes the export frame.</p>
+</section>
+<section class="panel">
+<h2>03 · Effects stack</h2>
+<div class="options">
+<label class="option"><input type="checkbox" id="flash" checked> Beat flash</label>
+<label class="option"><input type="checkbox" id="shake" checked> Bass shake</label>
+<label class="option"><input type="checkbox" id="glow" checked> Neon glow</label>
+<label class="option"><input type="checkbox" id="bars" checked> Audio bars</label>
+<label class="option"><input type="checkbox" id="pulse" checked> Beat pulse</label>
+<label class="option"><input type="checkbox" id="blur"> Motion trail</label>
+</div>
+<div class="controls"><label class="tag">INTENSITY</label><input id="intensity" type="range" min="1" max="100" value="55"></div>
+<p class="note">Effects are preview controls in this first build. Beat scan uses local browser audio analysis; your song is not uploaded to a server.</p>
+</section>
+<section class="panel">
+<h2>04 · Export settings</h2>
+<div class="controls"><label class="tag">QUALITY</label><select id="quality"><option value="high">High · 1080p</option><option value="standard">Standard · 720p</option></select></div>
+<div class="controls"><button class="primary" id="export" disabled>⬇ Export MP4/WebM</button></div>
+<div class="status" id="exportStatus">Load media and start preview to prepare an export.</div>
+<p class="note">Browser export records the canvas as WebM where supported. MP4 conversion and cloud rendering are planned for the next backend stage; this MVP does not yet create a native CapCut project.</p>
+</section>
+</div>
+<p class="note">BEATX AI STUDIO is an independent editing prototype. Use music and footage you have permission to edit and publish.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), audio=$('audioFile'), videoFile=$('videoFile'), vid=$('sourceVideo'), canvas=$('stage'),ctx=canvas.getContext('2d');
+let audioEl=new Audio(), audioURL=null, videoURL=null, beats=[], raf=0, started=0, audioCtx=null, analyser=null, source=null, playing=false, lastBeat=-10, mediaRecorder=null, chunks=[];
+const status=t=>$('status').textContent=t, fmt=s=>{if(!isFinite(s))return'00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
+audio.addEventListener('change',()=>{const f=audio.files[0];if(!f)return;if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(f);audioEl.src=audioURL;$('scan').disabled=false;$('play').disabled=false;$('pause').disabled=false;$('export').disabled=false;audioEl.onloadedmetadata=()=>{$('duration').textContent=fmt(audioEl.duration);status('Song loaded. Tap Scan beats.');};});
+videoFile.addEventListener('change',()=>{const f=videoFile.files[0];if(!f)return;if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(f);vid.src=videoURL;vid.onloadedmetadata=()=>{draw();status('Video loaded for preview.');};});
+$('scan').onclick=async()=>{try{status('Analysing audio…');const f=audio.files[0],buf=await f.arrayBuffer();audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const decoded=await audioCtx.decodeAudioData(buf.slice(0));const data=decoded.getChannelData(0),sr=decoded.sampleRate,step= Math.floor(sr*.025),energies=[];for(let i=0;i<data.length;i+=step){let sum=0,n=Math.min(step,data.length-i);for(let j=0;j<n;j++)sum+=data[i+j]*data[i+j];energies.push(Math.sqrt(sum/n));}
+const smooth=energies.map((v,i)=>{let a=0,c=0;for(let k=Math.max(0,i-4);k<=Math.min(energies.length-1,i+4);k++){a+=energies[k];c++;}return a/c;});
+beats=[];let last=-99;for(let i=2;i<smooth.length-2;i++){const local=smooth.slice(Math.max(0,i-24),i).sort((a,b)=>a-b),med=local[Math.floor(local.length/2)]||0;if(smooth[i]>med*1.48&&smooth[i]>=smooth[i-1]&&smooth[i]>smooth[i+1]&&i-last>7){beats.push(i*step/sr);last=i;}}
+renderWave(energies);$('beats').innerHTML=beats.slice(0,40).map((b,i)=>`<span>${fmt(b)} · #${i+1}</span>`).join('')||'<span>No clear peaks detected. Try another track.</span>';status(`Scan complete: ${beats.length} possible beat hits detected. Fine-tune by ear.`);}catch(e){status('Could not analyse this audio format in your browser. Try MP3 or WAV.');}};
+function renderWave(vals){const w=$('wave');w.innerHTML='';const count=150;for(let i=0;i<count;i++){const v=vals[Math.floor(i*vals.length/count)]||0,b=document.createElement('i');b.className='bar';b.style.height=Math.max(4,Math.min(68,v*170))+'px';w.appendChild(b);}}
+$('play').onclick=async()=>{if(!audioEl.src)return;await audioEl.play();playing=true;status('Playing song · preview synced to playback.');draw();};
+$('pause').onclick=()=>{audioEl.pause();playing=false;cancelAnimationFrame(raf);};
+$('previewBtn').onclick=()=>{if(vid.src){vid.play().catch(()=>{});}draw();};
+$('format').onchange=()=>{const p=$('format').value==='portrait';canvas.width=p?1080:1920;canvas.height=p?1920:1080;draw();};
+function draw(){cancelAnimationFrame(raf);const w=canvas.width,h=canvas.height,t=audioEl.currentTime||performance.now()/1000,beat=beats.some(b=>Math.abs(b-t)<.12),int=+$('intensity').value/100;
+ctx.fillStyle='#05090d';ctx.fillRect(0,0,w,h);
+if(vid.readyState>=2){const scale=Math.max(w/vid.videoWidth,h/vid.videoHeight),dw=vid.videoWidth*scale,dh=vid.videoHeight*scale;ctx.save();let shake=$('shake').checked&&beat?int*18:0;ctx.translate((w-dw)/2+(Math.random()-.5)*shake,(h-dh)/2+(Math.random()-.5)*shake);ctx.drawImage(vid,0,0,dw,dh);ctx.restore();}
+else{let g=ctx.createRadialGradient(w/2,h*.48,10,w/2,h*.48,w*.55);g.addColorStop(0,'#123e36');g.addColorStop(1,'#05090d');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+const pulse=$('pulse').checked&&beat?1+int*.18:1;
+if($('glow').checked){ctx.shadowColor='#36f0a0';ctx.shadowBlur=40*int;ctx.strokeStyle='#36f0a0';ctx.lineWidth=Math.max(3,w*.004);ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.18*pulse,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;}
+if($('bars').checked){const n=44;for(let i=0;i<n;i++){const v=.15+Math.abs(Math.sin(i*2.1+t*5))*.85,barH=v*h*.07;ctx.fillStyle=i%3?'#23c987':'#7dffe0';ctx.fillRect(w*.12+i*w*.76/n,h*.77-barH,w*.76/n*.58,barH);}}
+ctx.textAlign='center';ctx.fillStyle='#eafff5';ctx.font=`700 ${Math.round(w*.045)}px system-ui`;ctx.fillText('BEATX AI',w/2,h*.15);ctx.fillStyle='#8ca99d';ctx.font=`${Math.round(w*.018)}px system-ui`;ctx.fillText('BEAT SYNC VISUAL',w/2,h*.18);
+if($('flash').checked&&beat){ctx.fillStyle='rgba(180,255,225,.16)';ctx.fillRect(0,0,w,h);}
+if(playing){raf=requestAnimationFrame(draw);}else if(vid.readyState>=2&&!vid.paused){raf=requestAnimationFrame(draw);}
+}
+$('export').onclick=()=>{try{const stream=canvas.captureStream(30);if(audioCtx){const dest=audioCtx.createMediaStreamDestination();if(!source){source=audioCtx.createMediaElementSource(audioEl);source.connect(audioCtx.destination);}source.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}
+const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';chunks=[];mediaRecorder=new MediaRecorder(stream,{mimeType:mime});mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};mediaRecorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='beatx-edit.webm';a.click();URL.revokeObjectURL(url);$('exportStatus').textContent='Export ready: beatx-edit.webm';};mediaRecorder.start();$('exportStatus').textContent='Recording preview for 15 seconds… Keep preview running.';draw();setTimeout(()=>{if(mediaRecorder.state==='recording')mediaRecorder.stop();},15000);}catch(e){$('exportStatus').textContent='Export is not supported in this browser. Try a recent Chrome version.';}};
+draw();
+</script></body></html>
