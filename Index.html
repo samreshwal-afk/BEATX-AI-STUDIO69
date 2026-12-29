@@ -2,522 +2,439 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEATX AI STUDIO 69</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEATX AI STUDIO69</title>
 <style>
-:root{--bg:#000;--panel:#080d08;--line:#15351a;--green:#39ff75;--gold:#e5bd70;--muted:#91a591}
+:root{--bg:#050805;--panel:#0c140d;--line:#24452a;--green:#39ef70;--muted:#9bad9e;--gold:#ffc95c;--blue:#56c9ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:20px;border-bottom:1px solid var(--line)}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--green)}
-header p{font-size:11px;color:var(--muted)}
-.container{max-width:1000px;margin:auto;padding:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:15px}
-h3{color:var(--green);margin:0 0 15px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-input,select,button{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#101710;color:white;margin-bottom:12px}
+body{margin:0;padding:12px;background:var(--bg);color:#f2fff3;font-family:Arial,sans-serif}
+.wrap{max-width:950px;margin:auto}
+header{text-align:center;padding:18px 5px}
+h1{color:var(--green);font-size:26px;letter-spacing:2px;margin:0}
+header p,.small{color:var(--muted);font-size:12px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:13px}
+h2{font-size:16px;margin:0 0 12px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,select,button{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#071008;color:white;font-size:14px}
 input[type=range]{padding:0;accent-color:var(--green)}
-button{background:var(--green);color:#001b08;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.secondary{background:#172317;color:white}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.preview{max-width:360px;width:100%;aspect-ratio:9/16;margin:auto;background:#050805;border:1px solid var(--green);border-radius:12px;overflow:hidden}
-canvas{width:100%;height:100%;display:block}
-#video{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#101710;padding:12px;text-align:center;border-radius:8px}
-.stat b{display:block;color:var(--green);font-size:21px}
-.stat small{color:var(--muted)}
-.timeline{height:90px;background:#030703;border:1px solid var(--line);border-radius:8px}
-.status{font-size:12px;color:var(--green);margin:8px 0;min-height:18px}
-.effects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.effect{padding:10px;background:#101710;border-radius:8px}
-.effect input{width:auto;margin:0 6px 0 0}
-footer{text-align:center;color:#718071;font-size:11px;padding:20px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}.container{padding:9px}.logo{font-size:21px}}
+button{background:var(--green);color:#001b08;font-weight:bold;border:0;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.4}
+.secondary{background:#17251a;color:white;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#preview{width:100%;height:190px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+audio{width:100%;margin-top:10px}
+.status{color:var(--green);font-size:12px;white-space:pre-wrap;margin-top:9px}
+.track{display:flex;align-items:center;gap:7px;margin:9px 0}
+.trackname{width:83px;flex-shrink:0;color:var(--muted);font-size:10px}
+.trackline{height:36px;position:relative;flex:1;background:#071008;border:1px solid #1c3320;border-radius:5px;overflow:hidden}
+.clip{position:absolute;top:5px;bottom:5px;border:1px solid var(--green);background:#164c27;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;overflow:hidden;white-space:nowrap}
+.beatmark{position:absolute;top:0;bottom:0;width:2px;background:var(--green)}
+.beatmark span{position:absolute;top:1px;left:3px;font-size:8px;color:var(--green);white-space:nowrap}
+.effect{background:#3c2c10;border-color:var(--gold);color:var(--gold)}
+.transition{background:#102f46;border-color:var(--blue);color:var(--blue)}
+#beatList{max-height:240px;overflow:auto}
+.beatitem{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #1a2b1c;font-size:12px}
+#canvas{display:none}
+.download{display:block;text-align:center;background:var(--green);color:#001b08;padding:13px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+@media(max-width:480px){body{padding:8px}.panel{padding:11px}.trackname{width:70px;font-size:9px}h1{font-size:22px}}
 </style>
 </head>
 <body>
-
+<div class="wrap">
 <header>
-<div class="logo">BEATX <span>AI</span> STUDIO 69</div>
-<p>SMART BEAT SYNC • ADVANCED VIDEO EDITOR</p>
+<h1>BEATX AI STUDIO69</h1>
+<p>SONG SCANNER • BEAT MARKER • CAPCUT TIMELINE</p>
 </header>
 
-<main class="container">
+<section class="panel">
+<h2>01. Upload Photo</h2>
+<label>Apni photo select karo</label>
+<input id="photoInput" type="file" accept="image/*">
+<img id="preview" alt="Photo preview">
+<p class="small">Black photo bhi use kar sakte ho. Ye reference video ka background hogi.</p>
+</section>
 
 <section class="panel">
-<h3>01 / MEDIA IMPORT</h3>
-<label>Upload Song</label>
-<input type="file" id="audioFile" accept="audio/*">
-<label>Upload Video</label>
-<input type="file" id="videoFile" accept="video/*">
+<h2>02. Upload Song</h2>
+<input id="songInput" type="file" accept="audio/*">
+<audio id="audio" controls></audio>
+<div id="songStatus" class="status">Song select karo.</div>
+</section>
+
+<section class="panel">
+<h2>03. Song Duration Select Karo</h2>
+<label>Duration mode</label>
+<select id="durationMode">
+<option value="full">Full song</option>
+<option value="custom">Custom duration</option>
+</select>
+<div id="customBox" style="display:none">
 <div class="row">
-<button class="secondary" id="scan">SCAN BEATS</button>
-<button id="play">PLAY</button>
+<div><label>Start time (seconds)</label><input id="startTime" type="number" min="0" step=".1" value="0"></div>
+<div><label>End time (seconds)</label><input id="endTime" type="number" min="0" step=".1" value="30"></div>
 </div>
-<div class="status" id="status">Waiting for media...</div>
+</div>
+<div id="durationStatus" class="status">Full song selected.</div>
+<button id="scanBtn" disabled>SCAN SONG & CREATE TIMELINE</button>
+<div id="scanStatus" class="status"></div>
 </section>
 
 <section class="panel">
-<h3>02 / VIDEO PREVIEW</h3>
-<div class="preview">
-<canvas id="canvas" width="720" height="1280"></canvas>
-</div>
-<video id="video" playsinline loop></video>
-<div class="grid" style="margin-top:15px">
-<div>
-<label>Video Format</label>
-<select id="ratio">
-<option value="9:16">9:16 Portrait</option>
-<option value="16:9">16:9 Landscape</option>
-<option value="1:1">1:1 Square</option>
-</select>
-</div>
-<div>
-<label>Preview Quality</label>
-<select id="quality">
-<option value="720">720p</option>
-<option value="1080">1080p</option>
-</select>
-</div>
-</div>
+<h2>04. CapCut Style Timeline</h2>
+<div id="timeline"><p class="small">Song scan karne ke baad timeline yahan dikhegi.</p></div>
+<div id="timelineInfo" class="small"></div>
 </section>
 
 <section class="panel">
-<h3>03 / BEAT DETECTION</h3>
-<div class="stats">
-<div class="stat"><b id="bpm">--</b><small>BPM</small></div>
-<div class="stat"><b id="beatCount">0</b><small>BEATS</small></div>
-<div class="stat"><b id="duration">00:00</b><small>DURATION</small></div>
-</div>
-<label style="margin-top:15px">Song Waveform</label>
-<div class="timeline"><canvas id="wave" width="1000" height="180"></canvas></div>
-<label>Manual Beat Offset: <span id="offsetValue">0 ms</span></label>
-<input type="range" id="offset" min="-1000" max="1000" value="0" step="10">
-<label>Detection Sensitivity</label>
-<input type="range" id="sensitivity" min="20" max="95" value="65">
-<label>Song Timeline Position</label>
-<input type="range" id="seek" min="0" max="100" value="0" step=".1">
-<div class="row">
-<button class="secondary" id="back">-5 SEC</button>
-<button class="secondary" id="forward">+5 SEC</button>
-</div>
-<div class="status" id="time">00:00 / 00:00</div>
+<h2>05. Beat Markers & Clip Timing</h2>
+<div id="beatList" class="small">Abhi scan nahi hua.</div>
 </section>
 
 <section class="panel">
-<h3>04 / ADVANCED EFFECTS</h3>
-<div class="effects">
-<div class="effect"><label><input type="checkbox" id="flash" checked> Beat Flash</label></div>
-<div class="effect"><label><input type="checkbox" id="shake"> Camera Shake</label></div>
-<div class="effect"><label><input type="checkbox" id="glow" checked> Neon Glow</label></div>
-<div class="effect"><label><input type="checkbox" id="pulse"> Zoom Pulse</label></div>
-<div class="effect"><label><input type="checkbox" id="bars"> Audio Bars</label></div>
-<div class="effect"><label><input type="checkbox" id="gold"> Gold Flash</label></div>
+<h2>06. Export Reference Video</h2>
+<p class="small">Reference video mein photo, clip number, beat timestamps aur progress dikhai denge. Ise CapCut mein reference ke liye import karna.</p>
+<button id="exportBtn" disabled>GENERATE REFERENCE VIDEO</button>
+<div id="exportStatus" class="status"></div>
+<a id="downloadLink" class="download" style="display:none" download="BEATX-Reference.webm">DOWNLOAD REFERENCE VIDEO</a>
+</section>
+
+<canvas id="canvas" width="1080" height="1920"></canvas>
 </div>
-<label>Effect Intensity</label>
-<input type="range" id="intensity" min="1" max="100" value="55">
-</section>
-
-<section class="panel">
-<h3>05 / EXPORT VIDEO</h3>
-<label>Export Resolution</label>
-<select id="exportQuality">
-<option value="720">720p</option>
-<option value="1080">1080p</option>
-</select>
-<label>Frame Rate</label>
-<select id="fps">
-<option value="30">30 FPS</option>
-<option value="60">60 FPS</option>
-</select>
-<button id="export">EXPORT BEAT SYNC VIDEO</button>
-<div class="status" id="exportStatus">Ready to export</div>
-<a id="download" style="display:none;color:#39ff75" download="BEATX-VIDEO.webm">DOWNLOAD VIDEO</a>
-</section>
-
-</main>
-<footer>BEATX AI STUDIO 69 • Creative Video Studio</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const audio=new Audio();
-audio.preload="auto";
-const video=$("video");
-const canvas=$("canvas");
-const ctx=canvas.getContext("2d");
-const wave=$("wave");
-const wctx=wave.getContext("2d");
+const audio=$("audio");
+let photo=null,photoURL=null,songURL=null;
+let songDuration=0,beats=[],clipPoints=[];
+let segmentStart=0,segmentEnd=0;
+let scanReady=false,exporting=false;
 
-let audioContext=null;
-let destination=null;
-let audioSource=null;
-let audioReady=false;
-let beats=[];
-let duration=0;
-let audioURL=null;
-let videoURL=null;
-let recording=false;
-let animation=0;
-let lastBeat=-10;
-
-function fmt(t){
- t=Math.max(0,t||0);
- return Math.floor(t/60).toString().padStart(2,"0")+":"+
- Math.floor(t%60).toString().padStart(2,"0");
+function timeText(t){
+ const m=Math.floor(t/60);
+ return m+":"+((t%60).toFixed(2).padStart(5,"0"));
 }
 
-function status(t){$("status").textContent=t}
-
-$("audioFile").onchange=e=>{
+$("photoInput").addEventListener("change",e=>{
  const file=e.target.files[0];
  if(!file)return;
- if(audioURL)URL.revokeObjectURL(audioURL);
- audioURL=URL.createObjectURL(file);
- audio.src=audioURL;
+ if(photoURL)URL.revokeObjectURL(photoURL);
+ photoURL=URL.createObjectURL(file);
+ photo=new Image();
+ photo.onload=()=>{$("preview").src=photoURL};
+ photo.src=photoURL;
+});
+
+$("songInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(songURL)URL.revokeObjectURL(songURL);
+ songURL=URL.createObjectURL(file);
+ audio.src=songURL;
  audio.load();
- audio.onloadedmetadata=()=>{
-  duration=audio.duration;
-  $("duration").textContent=fmt(duration);
-  $("seek").max=duration;
-  $("time").textContent="00:00 / "+fmt(duration);
-  status("Song loaded successfully!");
- };
-};
+ $("songStatus").textContent="Song loading...";
+ $("scanBtn").disabled=true;
+ scanReady=false;
+});
 
-$("videoFile").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);
- video.src=videoURL;
- video.load();
- video.onloadeddata=draw;
-};
+audio.addEventListener("loadedmetadata",()=>{
+ songDuration=audio.duration;
+ $("songStatus").textContent="Song loaded • "+timeText(songDuration);
+ $("startTime").value=0;
+ $("endTime").value=Math.min(30,songDuration).toFixed(1);
+ $("scanBtn").disabled=false;
+ updateDuration();
+});
 
-async function setupAudio(){
- if(audioReady)return;
- const AC=window.AudioContext||window.webkitAudioContext;
- audioContext=new AC();
- audioSource=audioContext.createMediaElementSource(audio);
- destination=audioContext.createMediaStreamDestination();
- audioSource.connect(audioContext.destination);
- audioSource.connect(destination);
- audioReady=true;
+$("durationMode").addEventListener("change",()=>{
+ $("customBox").style.display=$("durationMode").value==="custom"?"block":"none";
+ updateDuration();
+});
+$("startTime").addEventListener("input",updateDuration);
+$("endTime").addEventListener("input",updateDuration);
+
+function getSegment(){
+ if($("durationMode").value==="full")return {start:0,end:songDuration};
+ const start=Number($("startTime").value);
+ const end=Number($("endTime").value);
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>songDuration||end<=start)
+  throw Error("Start aur end time sahi select karo.");
+ return {start,end};
 }
 
-async function scanBeats(){
- const file=$("audioFile").files[0];
- if(!file){status("Please upload a song first.");return}
- $("scan").disabled=true;
- status("Analyzing song...");
+function updateDuration(){
+ if(!songDuration)return;
  try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  const ac=new AC();
-  const buffer=await ac.decodeAudioData(await file.arrayBuffer());
-  const data=buffer.getChannelData(0);
-  const step=Math.floor(buffer.sampleRate*.025);
+  const s=getSegment();
+  $("durationStatus").textContent="Selected: "+timeText(s.start)+" to "+timeText(s.end)+" • Total: "+timeText(s.end-s.start);
+ }catch(e){$("durationStatus").textContent=e.message}
+}
+
+$("scanBtn").addEventListener("click",scanSong);
+
+async function scanSong(){
+ if(!songURL){alert("Pehle song upload karo.");return}
+ $("scanBtn").disabled=true;
+ $("scanStatus").textContent="Song analyze ho raha hai...";
+ try{
+  const seg=getSegment();
+  segmentStart=seg.start;
+  segmentEnd=seg.end;
+
+  const response=await fetch(songURL);
+  const arrayBuffer=await response.arrayBuffer();
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw Error("Is browser mein audio analysis support nahi hai.");
+  const ctx=new AudioContextClass();
+  const buffer=await ctx.decodeAudioData(arrayBuffer.slice(0));
+  await ctx.close();
+
+  const sampleRate=buffer.sampleRate;
+  const channel=buffer.getChannelData(0);
+  const windowSize=Math.max(256,Math.floor(sampleRate*.05));
   const energy=[];
 
-  for(let i=0;i<data.length;i+=step){
+  for(let i=Math.floor(seg.start*sampleRate);i<Math.min(channel.length,Math.floor(seg.end*sampleRate));i+=windowSize){
    let sum=0,n=0;
-   for(let j=i;j<Math.min(i+step,data.length);j+=4){
-    sum+=data[j]*data[j];n++;
+   for(let j=i;j<Math.min(i+windowSize,channel.length);j++){
+    sum+=channel[j]*channel[j];n++;
    }
-   energy.push(Math.sqrt(sum/Math.max(n,1)));
+   energy.push({t:i/sampleRate-seg.start,v:Math.sqrt(sum/Math.max(1,n))});
   }
 
-  const smooth=energy.map((v,i)=>{
-   let s=0,n=0;
-   for(let j=Math.max(0,i-2);j<=Math.min(energy.length-1,i+2);j++){
-    s+=energy[j];n++;
-   }
-   return s/n;
-  });
+  const values=energy.map(x=>x.v).sort((a,b)=>a-b);
+  const median=values[Math.floor(values.length*.55)]||0;
+  const threshold=Math.max(.012,median*1.45);
+  let detected=[];
 
-  const sorted=[...smooth].sort((a,b)=>a-b);
-  const threshold=(sorted[Math.floor(sorted.length*.65)]||.01)*
-  (1.8-Number($("sensitivity").value)/100);
-
-  beats=[];
-  for(let i=2;i<smooth.length-2;i++){
-   if(smooth[i]>threshold&&smooth[i]>smooth[i-1]&&smooth[i]>=smooth[i+1]){
-    const t=i*.025;
-    if(!beats.length||t-beats[beats.length-1]>.18)beats.push(t);
+  for(let i=2;i<energy.length-2;i++){
+   const p=energy[i];
+   if(p.v<threshold)continue;
+   if(p.v>=energy[i-1].v&&p.v>energy[i+1].v&&p.v>=energy[i-2].v&&p.v>energy[i+2].v){
+    if(!detected.length||p.t-detected[detected.length-1]>=.22){
+     detected.push(Number(p.t.toFixed(3)));
+    }
    }
   }
 
-  const intervals=[];
-  for(let i=1;i<beats.length;i++){
-   const d=beats[i]-beats[i-1];
-   if(d>.25&&d<1.5)intervals.push(d);
+  if(detected.length<2){
+   for(let t=0;t<seg.end-seg.start;t+=.5)detected.push(Number(t.toFixed(3)));
   }
-  intervals.sort((a,b)=>a-b);
-  const median=intervals.length?intervals[Math.floor(intervals.length/2)]:0;
 
-  $("bpm").textContent=median?Math.round(60/median):"--";
-  $("beatCount").textContent=beats.length;
-  drawWave(smooth);
-  status("Beat scanning complete!");
-  await ac.close();
+  beats=detected;
+  if(beats[0]!==0)beats.unshift(0);
+  clipPoints=[...new Set(beats)].sort((a,b)=>a-b);
+  if(clipPoints[clipPoints.length-1]<(seg.end-seg.start)){
+   clipPoints.push(Number((seg.end-seg.start).toFixed(3)));
+  }
+
+  scanReady=true;
+  renderTimeline();
+  renderBeatList();
+  $("exportBtn").disabled=false;
+  $("scanStatus").textContent="Scan complete! "+beats.length+" beat markers mile.";
  }catch(err){
-  status("Scan error: "+err.message);
+  $("scanStatus").textContent="Error: "+err.message;
+ }finally{
+  $("scanBtn").disabled=false;
  }
- $("scan").disabled=false;
 }
-$("scan").onclick=scanBeats;
 
-function drawWave(data=[]){
- wctx.clearRect(0,0,1000,180);
- wctx.fillStyle="#030703";
- wctx.fillRect(0,0,1000,180);
- if(data.length){
-  const step=Math.max(1,Math.floor(data.length/1000));
-  wctx.fillStyle="#39ff75";
-  for(let x=0;x<1000;x++){
-   const h=Math.min(80,(data[x*step]||0)*250);
-   wctx.fillRect(x,90-h/2,1,Math.max(1,h));
+function makeTrack(name,items,type,duration){
+ const wrap=document.createElement("div");
+ wrap.className="track";
+ const label=document.createElement("div");
+ label.className="trackname";
+ label.textContent=name;
+ wrap.appendChild(label);
+ const line=document.createElement("div");
+ line.className="trackline";
+ items.forEach((item,i)=>{
+  const el=document.createElement("div");
+  el.className=type==="beat"?"beatmark":"clip "+(type==="effect"?"effect":type==="transition"?"transition":"");
+  const left=Math.max(0,item.start/duration*100);
+  const width=Math.max(.5,(item.end-item.start)/duration*100);
+  el.style.left=left+"%";
+  if(type!=="beat")el.style.width=width+"%";
+  if(type==="beat"){
+   const span=document.createElement("span");
+   span.textContent=i===0?"START":timeText(item.start);
+   el.appendChild(span);
+  }else{
+   el.textContent=item.label;
   }
- }
- const offset=Number($("offset").value)/1000;
- wctx.strokeStyle="#e5bd70";
- beats.forEach(t=>{
-  const x=(t+offset)/Math.max(duration,1)*1000;
-  if(x>=0&&x<=1000){
-   wctx.beginPath();
-   wctx.moveTo(x,0);
-   wctx.lineTo(x,180);
-   wctx.stroke();
-  }
+  line.appendChild(el);
  });
+ wrap.appendChild(line);
+ return wrap;
 }
 
-$("offset").oninput=()=>{
- $("offsetValue").textContent=$("offset").value+" ms";
- drawWave();
-};
-
-$("seek").oninput=()=>{
- if(duration){
-  audio.currentTime=Number($("seek").value);
-  if(video.src)video.currentTime=Math.min(audio.currentTime,video.duration||0);
-  draw();
+function renderTimeline(){
+ const duration=segmentEnd-segmentStart;
+ const root=$("timeline");
+ root.innerHTML="";
+ const clips=[];
+ for(let i=0;i<clipPoints.length-1;i++){
+  clips.push({start:clipPoints[i],end:clipPoints[i+1],label:"CLIP "+(i+1)});
  }
-};
+ const beatItems=beats.map(t=>({start:t,end:t}));
+ const effects=clips.filter((c,i)=>i%2===0).map(c=>({start:c.start,end:Math.min(c.end,c.start+.35),label:"FLASH / ZOOM"}));
+ const transitions=clips.slice(1).map(c=>({start:c.start,end:Math.min(c.end,c.start+.3),label:"CUT"}));
 
-$("back").onclick=()=>{
- audio.currentTime=Math.max(0,audio.currentTime-5);
-};
-$("forward").onclick=()=>{
- audio.currentTime=Math.min(duration,audio.currentTime+5);
-};
+ root.appendChild(makeTrack("PHOTO / CLIPS",clips,"clip",duration));
+ root.appendChild(makeTrack("BEAT MARKS",beatItems,"beat",duration));
+ root.appendChild(makeTrack("TRANSITIONS",transitions,"transition",duration));
+ root.appendChild(makeTrack("EFFECT GUIDE",effects,"effect",duration));
 
-async function togglePlay(){
- if(!audio.src){status("Upload song first.");return}
- await setupAudio();
- await audioContext.resume();
- if(audio.paused){
-  await audio.play();
-  if(video.src)video.play().catch(()=>{});
-  $("play").textContent="PAUSE";
-  loop();
- }else{
-  audio.pause();
-  video.pause();
-  $("play").textContent="PLAY";
- }
-}
-$("play").onclick=togglePlay;
-
-function draw(){
- const W=canvas.width,H=canvas.height;
- const now=audio.currentTime||0;
- ctx.fillStyle="#050805";
- ctx.fillRect(0,0,W,H);
-
- let beat=false;
- const offset=Number($("offset").value)/1000;
- let currentBeat=-10;
-
- for(const t of beats){
-  if(Math.abs(now-(t+offset))<.10){
-   beat=true;
-   currentBeat=t+offset;
-   break;
-  }
- }
- if(beat)lastBeat=currentBeat;
- const age=now-lastBeat;
- const pulse=age>=0&&age<.35?1-age/.35:0;
- const intensity=Number($("intensity").value)/100;
-
- if(video.readyState>=2&&video.videoWidth){
-  const scale=Math.max(W/video.videoWidth,H/video.videoHeight);
-  let dw=video.videoWidth*scale;
-  let dh=video.videoHeight*scale;
-  if($("pulse").checked){dw*=1+pulse*.09;dh*=1+pulse*.09}
-  let x=(W-dw)/2,y=(H-dh)/2;
-  if($("shake").checked&&pulse>0){
-   x+=(Math.random()-.5)*pulse*intensity*15;
-   y+=(Math.random()-.5)*pulse*intensity*15;
-  }
-  ctx.drawImage(video,x,y,dw,dh);
- }else{
-  const gradient=ctx.createLinearGradient(0,0,W,H);
-  gradient.addColorStop(0,"#102817");
-  gradient.addColorStop(1,"#020402");
-  ctx.fillStyle=gradient;
-  ctx.fillRect(0,0,W,H);
-  ctx.textAlign="center";
-  ctx.fillStyle="#39ff75";
-  ctx.font="bold 48px Arial";
-  ctx.fillText("BEATX STUDIO",W/2,H/2);
-  ctx.fillStyle="white";
-  ctx.font="20px Arial";
-  ctx.fillText("UPLOAD YOUR VIDEO",W/2,H/2+45);
- }
-
- if($("glow").checked){
-  ctx.save();
-  ctx.globalAlpha=.2+pulse*.3*intensity;
-  ctx.strokeStyle="#39ff75";
-  ctx.lineWidth=15;
-  ctx.shadowColor="#39ff75";
-  ctx.shadowBlur=35;
-  ctx.strokeRect(10,10,W-20,H-20);
-  ctx.restore();
- }
-
- if(beat&&$("flash").checked){
-  ctx.fillStyle=$("gold").checked?
-  "rgba(229,189,112,"+(pulse*.65*intensity)+")":
-  "rgba(255,255,255,"+(pulse*.5*intensity)+")";
-  ctx.fillRect(0,0,W,H);
- }
-
- if($("bars").checked){
-  for(let i=0;i<36;i++){
-   const h=(.05+Math.abs(Math.sin(now*4+i*.7))*.22)*H;
-   ctx.fillStyle=$("gold").checked?"#e5bd70":"#39ff75";
-   ctx.fillRect(i*W/36,H-h,W/36-3,h);
-  }
- }
+ $("timelineInfo").textContent="Selected segment: "+timeText(segmentStart)+" – "+timeText(segmentEnd)+" | Duration: "+timeText(duration)+" | Clips: "+clips.length+" | Beat markers: "+beats.length;
 }
 
-function loop(){
- draw();
- if(duration){
-  $("seek").value=audio.currentTime;
-  $("time").textContent=fmt(audio.currentTime)+" / "+fmt(duration);
+function renderBeatList(){
+ const root=$("beatList");
+ root.innerHTML="";
+ const duration=segmentEnd-segmentStart;
+ const points=clipPoints;
+ for(let i=0;i<points.length-1;i++){
+  const start=points[i],end=points[i+1];
+  const row=document.createElement("div");
+  row.className="beatitem";
+  const left=document.createElement("span");
+  left.textContent="Clip "+(i+1)+" • "+timeText(segmentStart+start);
+  const right=document.createElement("span");
+  right.textContent="Duration "+(end-start).toFixed(2)+" sec";
+  row.append(left,right);
+  root.appendChild(row);
  }
- if(!audio.paused||recording){
-  animation=requestAnimationFrame(loop);
- }
+ const note=document.createElement("p");
+ note.className="small";
+ note.textContent="Times segment ke andar dikhaye gaye hain. Original song timestamp = segment start + marker time. Automatic detection ko song sunkar verify kar lena.";
+ root.appendChild(note);
 }
 
-audio.onended=()=>{
- $("play").textContent="PLAY";
- video.pause();
- if(recording)stopExport();
-};
-
-function stopExport(){
- if(window.recorder&&recorder.state!=="inactive")recorder.stop();
+function drawCover(ctx,img,x,y,w,h){
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale,sh=h/scale;
+ const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+ ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
 }
 
-$("export").onclick=async()=>{
- if(!audio.src){
-  $("exportStatus").textContent="Upload song first!";
-  return;
+function drawFrame(ctx,elapsed,duration){
+ const W=1080,H=1920;
+ ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ if(photo&&photo.complete&&photo.naturalWidth){
+  ctx.save();ctx.globalAlpha=.55;drawCover(ctx,photo,0,0,W,H);ctx.restore();
  }
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
-  $("exportStatus").textContent="Browser does not support video export.";
-  return;
+ const current=beats.filter(t=>t<=elapsed).length;
+ let clipIndex=0;
+ for(let i=0;i<clipPoints.length-1;i++){
+  if(elapsed>=clipPoints[i])clipIndex=i;
  }
+ ctx.textAlign="center";
+ ctx.fillStyle="#39ef70";
+ ctx.font="bold 54px Arial";
+ ctx.fillText("BEATX AI STUDIO69",W/2,160);
+ ctx.fillStyle="#ffffff";
+ ctx.font="bold 46px Arial";
+ ctx.fillText("REFERENCE VIDEO",W/2,235);
+ ctx.font="bold 115px Arial";
+ ctx.fillStyle="#ffffff";
+ ctx.fillText("CLIP "+(clipIndex+1),W/2,850);
+ ctx.font="bold 65px Arial";
+ ctx.fillStyle="#39ef70";
+ ctx.fillText("BEAT "+current,W/2,1000);
+ ctx.font="50px Arial";
+ ctx.fillStyle="#ffc95c";
+ ctx.fillText("TIME "+timeText(segmentStart+elapsed),W/2,1130);
+ ctx.fillStyle="#ffffff";
+ ctx.fillText("DURATION "+timeText(duration),W/2,1220);
+ ctx.fillStyle="#24452a";
+ ctx.fillRect(100,1450,880,16);
+ ctx.fillStyle="#39ef70";
+ ctx.fillRect(100,1450,880*Math.min(1,elapsed/duration),16);
+ ctx.font="34px Arial";
+ ctx.fillStyle="#ffffff";
+ ctx.fillText("BEAT MARKERS: "+beats.length,W/2,1570);
+ ctx.font="28px Arial";
+ ctx.fillStyle="#9bad9e";
+ ctx.fillText("Use this video as a CapCut editing guide",W/2,1680);
+ ctx.fillText("Add your effects and transitions manually",W/2,1730);
+}
 
- const btn=$("export");
- btn.disabled=true;
+$("exportBtn").addEventListener("click",exportVideo);
+
+async function exportVideo(){
+ if(!scanReady)return;
+ if(!photo){if(!confirm("Photo upload nahi ki. Black background ke saath continue karein?"))return}
+ if(!window.MediaRecorder){alert("Is browser mein video recording support nahi hai.");return}
+ const canvas=$("canvas");
+ const ctx=canvas.getContext("2d");
+ const duration=segmentEnd-segmentStart;
+ const stream=canvas.captureStream(30);
+ let audioStream=null;
+ let recorder=null;
+ let chunks=[];
 
  try{
-  await setupAudio();
-  await audioContext.resume();
+  const capture=audio.captureStream||audio.mozCaptureStream;
+  if(!capture)throw Error("Audio capture support nahi hai. Chrome browser mein try karo.");
+  audioStream=capture.call(audio);
+  audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
 
-  const quality=Number($("exportQuality").value);
-  const ratio=$("ratio").value;
-  let W=quality,H=Math.round(quality*16/9);
-  if(ratio==="16:9"){H=quality;W=Math.round(quality*16/9)}
-  if(ratio==="1:1"){W=quality;H=quality}
+  const mimeTypes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw Error("WebM export support nahi mila.");
 
-  canvas.width=W;
-  canvas.height=H;
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(resolve=>recorder.onstop=resolve);
 
-  const stream=canvas.captureStream(Number($("fps").value));
-  destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  $("exportBtn").disabled=true;
+  $("downloadLink").style.display="none";
+  $("exportStatus").textContent="Video generate ho raha hai... Please wait.";
 
-  const types=[
-   "video/webm;codecs=vp9,opus",
-   "video/webm;codecs=vp8,opus",
-   "video/webm"
-  ];
-  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
-  if(!mime)throw new Error("WebM not supported");
+  audio.pause();
+  audio.currentTime=segmentStart;
+  await new Promise(resolve=>{
+   if(Math.abs(audio.currentTime-segmentStart)<.08)resolve();
+   else audio.addEventListener("seeked",resolve,{once:true});
+  });
 
-  const chunks=[];
-  window.recorder=new MediaRecorder(stream,{mimeType:mime});
-  recorder.ondataavailable=e=>{
-   if(e.data.size)chunks.push(e.data);
-  };
-
-  recorder.onstop=()=>{
-   recording=false;
-   cancelAnimationFrame(animation);
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   $("download").href=url;
-   $("download").style.display="block";
-   $("exportStatus").textContent="Export complete!";
-   $("download").click();
-   stream.getTracks().forEach(t=>t.stop());
-   btn.disabled=false;
-   $("play").textContent="PLAY";
-  };
-
-  audio.currentTime=0;
-  if(video.src){
-   video.currentTime=0;
-   await video.play().catch(()=>{});
-  }
+  drawFrame(ctx,0,duration);
+  recorder.start(500);
+  exporting=true;
   await audio.play();
-  recording=true;
-  $("exportStatus").textContent="Recording video...";
-  $("download").style.display="none";
-  recorder.start(1000);
-  loop();
 
+  const started=performance.now();
+  function render(){
+   if(!exporting)return;
+   const elapsed=Math.max(0,Math.min(duration,audio.currentTime-segmentStart));
+   drawFrame(ctx,elapsed,duration);
+   $("exportStatus").textContent="Recording: "+timeText(elapsed)+" / "+timeText(duration);
+   if(elapsed>=duration||audio.ended){
+    exporting=false;
+    audio.pause();
+    if(recorder.state!=="inactive")recorder.stop();
+    return;
+   }
+   requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+  await stopped;
+
+  const blob=new Blob(chunks,{type:mime});
+  const url=URL.createObjectURL(blob);
+  const link=$("downloadLink");
+  link.href=url;
+  link.style.display="block";
+  $("exportStatus").textContent="Export complete! Video size: "+(blob.size/1024/1024).toFixed(2)+" MB";
  }catch(err){
-  recording=false;
-  btn.disabled=false;
+  exporting=false;
+  if(recorder&&recorder.state!=="inactive")recorder.stop();
   $("exportStatus").textContent="Export error: "+err.message;
+ }finally{
+  stream.getTracks().forEach(t=>t.stop());
+  $("exportBtn").disabled=false;
  }
-};
-
-function setRatio(){
- const r=$("ratio").value;
- let W=720,H=1280;
- if(r==="16:9"){W=1280;H=720}
- if(r==="1:1"){W=900;H=900}
- canvas.width=W;
- canvas.height=H;
- draw();
 }
-$("ratio").onchange=setRatio;
-
-drawWave();
-draw();
 </script>
 </body>
 </html>
