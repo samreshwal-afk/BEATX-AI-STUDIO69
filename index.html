@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEATX AI STUDIO 69</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#101b23;border-bottom:1px solid #00e99a}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00e99a}
+header p{font-size:11px;color:#aaa;letter-spacing:3px}
+main{max-width:900px;margin:auto;padding:15px}
+.panel{background:#111923;border:1px solid #293a42;border-radius:14px;padding:18px;margin-bottom:15px}
+h3{color:#00e99a;margin-top:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button{background:#24313e;color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.play{background:#00d995;color:#06150e}
+.stop{background:#e34858}
+input{accent-color:#00e99a}
+.controlbox{flex:1;min-width:130px}
+.controlbox label{display:block;color:#aaa;margin-bottom:8px;font-size:12px}
+.controlbox input{width:100%}
+.value{font-size:20px;color:#00e99a;margin-bottom:7px}
+.track{display:grid;grid-template-columns:65px 1fr;gap:8px;align-items:center;margin:15px 0}
+.trackname{font-size:11px;font-weight:bold}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.step{padding:0;height:32px;background:#293542;border-radius:4px;min-width:0}
+.step.active{background:#00d995;box-shadow:0 0 8px #00d99555}
+.step.playing{outline:2px solid white}
+.small{font-size:12px;color:#87979d}
+#status{color:#00e99a;font-size:12px;margin-top:12px}
+footer{text-align:center;color:#718087;padding:20px;font-size:12px}
+@media(max-width:480px){
+ main{padding:9px}
+ .panel{padding:12px}
+ .track{grid-template-columns:53px 1fr;gap:5px}
+ .steps{gap:3px}
+ .step{height:27px}
+ button{padding:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BEATX <span>AI</span> STUDIO 69</div>
+<p>CREATE YOUR OWN SOUND</p>
+</header>
+
+<main>
+<div class="panel">
+<h3>🎛 STUDIO CONTROLS</h3>
+<div class="controls">
+<button class="play" id="play">▶ PLAY</button>
+<button class="stop" id="stop">■ STOP</button>
+<button id="clear">CLEAR</button>
+<button id="random">🎲 RANDOM</button>
+</div>
+<div id="status">● READY TO CREATE</div>
+</div>
+
+<div class="panel">
+<h3>⚡ SOUND SETTINGS</h3>
+<div class="controls">
+<div class="controlbox">
+<label>BPM</label>
+<div class="value" id="bpmValue">120</div>
+<input id="bpm" type="range" min="60" max="200" value="120">
+</div>
+<div class="controlbox">
+<label>MASTER VOLUME</label>
+<div class="value" id="volValue">70%</div>
+<input id="volume" type="range" min="0" max="100" value="70">
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>🥁 BEAT SEQUENCER</h3>
+<p class="small">Tap squares to create your beat.</p>
+<div id="sequencer"></div>
+<p class="small">16 STEPS • 4 SOUND TRACKS</p>
+</div>
+
+<div class="panel">
+<h3>🎵 MUSIC PRESETS</h3>
+<div class="controls">
+<button onclick="preset('trap')">TRAP</button>
+<button onclick="preset('hiphop')">HIP HOP</button>
+<button onclick="preset('house')">HOUSE</button>
+<button onclick="preset('drill')">DRILL</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>🎹 ABOUT BEATX</h3>
+<p class="small">Create beats, experiment with sounds and build your own music using BEATX AI STUDIO 69.</p>
+</div>
+</main>
+
+<footer>BEATX AI STUDIO 69 • MUSIC IS YOUR POWER 💚</footer>
+
+<script>
+const tracks=["KICK","SNARE","HI-HAT","BASS"];
+let pattern=tracks.map(()=>Array(16).fill(false));
+let bpm=120,volume=.7;
+let audio=null,master=null,playing=false;
+let step=0,timer=null,nextTime=0;
+
+function render(){
+ const root=document.getElementById("sequencer");
+ root.innerHTML="";
+ tracks.forEach((name,t)=>{
+  const row=document.createElement("div");
+  row.className="track";
+  const label=document.createElement("div");
+  label.className="trackname";
+  label.textContent=name;
+  const grid=document.createElement("div");
+  grid.className="steps";
+
+  for(let i=0;i<16;i++){
+   const b=document.createElement("button");
+   b.className="step";
+   if(pattern[t][i])b.classList.add("active");
+   if(playing&&step===i)b.classList.add("playing");
+   b.onclick=()=>{
+    pattern[t][i]=!pattern[t][i];
+    b.classList.toggle("active",pattern[t][i]);
+   };
+   grid.appendChild(b);
+  }
+  row.append(label,grid);
+  root.appendChild(row);
+ });
+}
+
+function initAudio(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  master=audio.createGain();
+  master.gain.value=volume;
+  master.connect(audio.destination);
+ }
+ if(audio.state==="suspended")audio.resume();
+}
+
+function kick(t){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type="sine";
+ o.frequency.setValueAtTime(150,t);
+ o.frequency.exponentialRampToValueAtTime(40,t+.16);
+ g.gain.setValueAtTime(.8,t);
+ g.gain.exponentialRampToValueAtTime(.001,t+.22);
+ o.connect(g);g.connect(master);
+ o.start(t);o.stop(t+.23);
+}
+
+function noiseSound(t,duration,frequency,amount){
+ const buffer=audio.createBuffer(1,audio.sampleRate*duration,audio.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ const src=audio.createBufferSource();
+ src.buffer=buffer;
+ const filter=audio.createBiquadFilter();
+ filter.type="highpass";
+ filter.frequency.value=frequency;
+ const gain=audio.createGain();
+ gain.gain.setValueAtTime(amount,t);
+ gain.gain.exponentialRampToValueAtTime(.001,t+duration);
+ src.connect(filter);filter.connect(gain);gain.connect(master);
+ src.start(t);
+}
+
+function bass(t){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type="sawtooth";
+ o.frequency.value=55;
+ g.gain.setValueAtTime(.25,t);
+ g.gain.exponentialRampToValueAtTime(.001,t+.19);
+ o.connect(g);g.connect(master);
+ o.start(t);o.stop(t+.2);
+}
+
+function sound(track,t){
+ if(track===0)kick(t);
+ if(track===1)noiseSound(t,.18,1200,.4);
+ if(track===2)noiseSound(t,.055,7500,.16);
+ if(track===3)bass(t);
+}
+
+function schedule(){
+ while(nextTime<audio.currentTime+.1){
+  for(let t=0;t<4;t++){
+   if(pattern[t][step])sound(t,nextTime);
+  }
+  let played=step;
+  let delay=Math.max(0,(nextTime-audio.currentTime)*1000);
+  setTimeout(()=>{
+   if(playing){step=played;render();}
+  },delay);
+  nextTime+=60/bpm/4;
+  step=(step+1)%16;
+ }
+}
+
+function start(){
+ if(playing)return;
+ initAudio();
+ playing=true;
+ step=0;
+ nextTime=audio.currentTime+.05;
+ document.getElementById("status").textContent="● PLAYING";
+ timer=setInterval(schedule,25);
+ render();
+}
+
+function stop(){
+ playing=false;
+ clearInterval(timer);
+ timer=null;
+ step=-1;
+ document.getElementById("status").textContent="● STOPPED";
+ render();
+}
+
+document.getElementById("play").onclick=start;
+document.getElementById("stop").onclick=stop;
+
+document.getElementById("clear").onclick=()=>{
+ stop();
+ pattern=tracks.map(()=>Array(16).fill(false));
+ render();
+};
+
+document.getElementById("random").onclick=()=>{
+ stop();
+ pattern=tracks.map((_,t)=>Array.from({length:16},()=>Math.random()<(t===0?.35:t===1?.2:t===2?.65:.25)));
+ render();
+};
+
+document.getElementById("bpm").oninput=e=>{
+ bpm=Number(e.target.value);
+ document.getElementById("bpmValue").textContent=bpm;
+};
+
+document.getElementById("volume").oninput=e=>{
+ volume=Number(e.target.value)/100;
+ document.getElementById("volValue").textContent=e.target.value+"%";
+ if(master)master.gain.setTargetAtTime(volume,audio.currentTime,.02);
+};
+
+function preset(type){
+ stop();
+ pattern=tracks.map(()=>Array(16).fill(false));
+ const data={
+ trap:[[0,6,10,14],[4,12],[0,2,4,6,8,10,12,14],[0,3,6,10,14]],
+ hiphop:[[0,7,10],[4,12],[0,4,8,12],[0,8]],
+ house:[[0,4,8,12],[4,12],[0,2,4,6,8,10,12,14],[0,4,8,12]],
+ drill:[[0,5,8,11,14],[4,10,12],[0,2,4,6,8,10,12,14],[0,3,7,10,14]]
+ };
+ data[type].forEach((arr,t)=>arr.forEach(i=>pattern[t][i]=true));
+ render();
+ document.getElementById("status").textContent="● "+type.toUpperCase()+" LOADED";
+}
+render();
+</script>
+</body>
+</html>
